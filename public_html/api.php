@@ -915,7 +915,7 @@ try {
     if ($action === 'bank_save') {
         requireAdmin($user);
         $title=textValue($data,'title',250,true);$subject=bankSubject($data);$topic=textValue($data,'topic',100);
-        $examNumber=filter_var($data['exam_number']??null,FILTER_VALIDATE_INT);if($examNumber===false||$examNumber<1||$examNumber>27)fail('Выберите номер задания от 1 до 27.');
+        $examNumber=filter_var($data['exam_number']??null,FILTER_VALIDATE_INT);if($examNumber===false||$examNumber<1||$examNumber>27)fail('Выберите номер задания от 1 до 27.');if($subject==='Информатика'&&in_array($examNumber,[20,21],true))$examNumber=19;
         $difficulty=textValue($data,'difficulty',20,true);if(!in_array($difficulty,['easy','medium','hard'],true))fail('Некорректная сложность.');
         $prompt=textValue($data,'prompt',30000,true);$answer=textValue($data,'correct_answer',5000,true);$explanation=textValue($data,'explanation',15000);
         $score=filter_var($data['default_score']??null,FILTER_VALIDATE_INT);if($score===false||$score<1||$score>1000)fail('Балл должен быть от 1 до 1000.');
